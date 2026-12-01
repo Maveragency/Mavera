@@ -375,6 +375,51 @@ footer{text-align:center;font-size:14px;color:rgba(23,27,82,.6);padding:0 20px 3
 @media(prefers-reduced-motion:reduce){#pbar{display:none}.feed,.vb,.sbar i,.fld i,.send,.okmsg,.vheart,.vheart path{animation:none}.fld i{width:50%}.okmsg{opacity:1}}
 .av{background:#fff!important}.av .mk{width:58%;height:58%}.acc b{background:#fff!important;display:grid;place-items:center}.acc b .mk{width:68%;height:68%}
 .card .direct{margin:26px auto 0;font-size:16px;opacity:.95}.card .direct a{white-space:nowrap}.card .direct a,.card .rs a{color:#fff;text-decoration:underline;text-underline-offset:3px}.card .rs{margin:10px auto 0;font-size:14px;opacity:.75}@media(max-width:520px){.card .direct{font-size:14px;word-break:break-word}}
+
+/* v9 : transitions douces + accueil mobile */
+.hero{-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent);padding-bottom:140px}
+.statement{-webkit-mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent)}
+.faq{-webkit-mask-image:linear-gradient(transparent,#000 90px,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(transparent,#000 90px,#000 calc(100% - 90px),transparent)}
+@media(max-width:700px){
+  .nav-in{height:58px}
+  .logo{font-size:18px;gap:9px}.logo .lg{height:32px;width:32px}
+  .hero{padding:84px 0 90px}
+  .metiers{padding-top:50px}
+  .hero-grid{gap:26px}
+  .hero-grid>div:first-child{text-align:center}
+  .hero h1{font-size:clamp(38px,11vw,48px);line-height:1.04}
+  .hero h1 .l{text-wrap:balance}
+  .hero .lead{margin:18px auto 24px;font-size:17px;line-height:1.55;max-width:34ch}
+  .hero .cta{flex-direction:column;gap:10px;max-width:340px;margin:0 auto}
+  .hero .cta .btn{width:100%;padding:15px 20px}
+  .checks{justify-content:center;gap:8px 16px;margin-top:22px;font-size:14px}
+  .blob.o{width:300px;height:300px;opacity:.7}.blob.v{width:320px;height:320px;opacity:.7}.blob.p{opacity:.6}
+  .fan{height:400px;margin-top:6px}
+  .statement{padding:110px 0 100px}
+}
+
+.mm{display:none}
+@media(max-width:700px){
+  .dm{display:none}.mm{display:inline}
+  .hero .lead{font-size:18px;max-width:26ch}
+  .services .top p,.formats .sub,.story .intro,.proc .left p{display:none}
+  .services,.formats,.process{padding-top:76px;padding-bottom:76px}
+  .faq{padding:70px 0}.story{padding:76px 0 40px}
+  .services .top,.services .top h2{margin-bottom:28px}
+  .bx p{font-size:15px}
+  .st p,.ss p{font-size:16px}
+  .statement p{font-size:clamp(26px,7.4vw,34px)}
+}
+
+/* v11 : logo flou en fond + barre du haut plus douce */
+.bgmark{position:absolute;z-index:1;pointer-events:none;width:min(860px,78vw);height:auto;aspect-ratio:1;right:-4%;top:46%;transform:translateY(-50%) rotate(-7deg);opacity:.42;filter:blur(16px) saturate(1.1);animation:bgfloat 14s ease-in-out infinite alternate}
+@keyframes bgfloat{from{transform:translateY(-50%) rotate(-7deg) scale(1)}to{transform:translateY(-47%) rotate(-3deg) scale(1.06)}}
+.nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav.scrolled{box-shadow:none}
+.nav::before{content:"";position:absolute;inset:0 0 -34px 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
+#pbar{height:3px;box-shadow:0 0 14px rgba(207,242,94,.85)}
+@media(max-width:700px){.bgmark{width:150vw;right:-38vw;top:30%;opacity:.3;filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){.bgmark{animation:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJndiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhGOENGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRCNDZFMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJBMkY5RSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3MUI1MiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0U2RkY4QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0JGRUEzRiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJjbCI+PHBhdGggZD0iTTUgOGgxOWwxNyA0OGgtMTJ6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PHBhdGggZD0iTTUgOGgxOWwxNyA0OGgtMTJ6IiBmaWxsPSJ1cmwoI2duKSIgc3Ryb2tlPSJ1cmwoI2duKSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTU5IDhINDBMMjMgNTZoMTJ6IiBmaWxsPSJ1cmwoI2d2KSIgc3Ryb2tlPSJ1cmwoI2d2KSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTU5IDhINDBMMjMgNTZoMTJ6IiBmaWxsPSJ1cmwoI2dsKSIgY2xpcC1wYXRoPSJ1cmwoI2NsKSIvPjxwYXRoIGQ9Ik0xMCAxNGg4bC00IDl6IiBmaWxsPSIjQ0ZGMjVFIiBzdHJva2U9IiNDRkYyNUUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MCA4aDE5bC01IDEzLjV6IiBmaWxsPSIjQ0ZGMjVFIiBzdHJva2U9IiNDRkYyNUUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
 </head>
@@ -399,13 +444,14 @@ footer{text-align:center;font-size:14px;color:rgba(23,27,82,.6);padding:0 20px 3
 <!-- HERO -->
 <section class="hero" id="hero">
   <span class="blob v"></span><span class="blob o"></span><span class="blob p"></span>
+  <svg class="bgmark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mk" width="64" height="64"/></svg>
   <div class="wrap hero-grid">
     <div>
       <h1>
         <span class="l"><span>Vos chantiers</span></span>
         <span class="l"><span>méritent d'être vus.</span></span>
       </h1>
-      <p class="lead">MAVERA crée vos vidéos publicitaires et gère vos pubs Facebook et Instagram. Pour les artisans et les entreprises du bâtiment qui veulent plus de demandes de devis.</p>
+      <p class="lead"><span class="dm">MAVERA crée vos vidéos publicitaires et gère vos pubs Facebook et Instagram. Pour les artisans et les entreprises du bâtiment qui veulent plus de demandes de devis.</span><span class="mm">Des vidéos et des pubs pour les artisans du bâtiment.</span></p>
       <div class="cta">
         <a class="btn" href="#contact">Nous contacter</a>
         <a class="btn line" href="#services">Voir nos services</a>
