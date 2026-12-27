@@ -50,12 +50,12 @@ h1{font-size:clamp(44px,5.2vw,86px)}
 
 #idee i{font-style:normal;text-wrap:balance}#idee span{display:inline-block;opacity:0}
 #services{height:420vh;color:#fff}
-#services .fixe{position:sticky;top:0;height:100vh;height:100svh;padding:0 var(--g);display:flex;align-items:center;overflow:clip}
+#services .fixe{position:sticky;top:0;height:100vh;height:100dvh;padding:0 var(--g);display:flex;align-items:center;overflow:clip}
 .pas{position:absolute;left:var(--g);width:min(520px,42vw);opacity:0;transform:translateY(46px);filter:blur(14px);transition:opacity .45s,transform .8s cubic-bezier(.1,.8,.1,1),filter .6s;pointer-events:none}
 .pas.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .pas p{margin-top:22px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:36ch}
 
-#films{color:#fff;padding:16vh 0 12vh}
+#films{color:#fff;padding:16vh 0 44vh}
 #films .tete{padding:0 var(--g);max-width:1100px}#films .tete p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:44ch}
 .rail{margin-top:56px;display:flex;gap:20px;padding:10px var(--g) 30px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--g);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .film{flex:0 0 clamp(250px,22vw,360px);scroll-snap-align:start}
@@ -86,12 +86,12 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
  #hero{justify-content:space-between;padding-top:104px;padding-bottom:max(28px,env(safe-area-inset-bottom))}#hero .bloc{margin:0;display:contents}h1{font-size:clamp(34px,11.6vw,64px)}
  #hero .bas{margin-top:auto}#hero p{margin:0 0 18px;font-size:18px;color:var(--encre);max-width:30ch}#hero .cta .btn{flex:1;padding:0 14px;font-size:16px}#hero .btn.second{background:rgba(255,255,255,.55);color:var(--encre)}
  #idee{min-height:200vh}
- .pas{width:auto;right:var(--g);bottom:max(112px,14vh)}.pas p{margin-top:12px;font-size:17px;max-width:none}.pas h2{font-size:clamp(34px,10vw,46px)}
+ .pas{width:auto;right:var(--g);bottom:calc(100px + env(safe-area-inset-bottom));text-align:center}.pas p{margin:10px auto 0;font-size:17px;max-width:30ch}.pas h2{font-size:clamp(32px,9.4vw,44px)}
  .film{flex-basis:74vw}.rail{margin-top:36px;gap:14px}
  #methode{padding-top:18vh}ol li{grid-template-columns:36px 1fr;gap:6px 10px;padding:26px 0}ol p{grid-column:2}
  #questions{grid-template-columns:1fr}
  #contact{justify-content:flex-end;padding-bottom:40px;min-height:100svh}#contact .cta .btn{width:100%}
- .mbar{display:block;position:fixed;z-index:19;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));transform:translateY(160%);transition:transform .6s cubic-bezier(.1,.9,.1,1)}.mbar.vu{transform:none}.mbar .btn{width:100%;box-shadow:0 18px 40px -12px rgba(5,6,40,.55)}
+ .mbar{display:block;position:fixed;z-index:19;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.1,.9,.1,1),opacity .3s,visibility 0s .5s}.mbar.vu{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}.mbar .btn{white-space:nowrap;min-height:54px;padding:0 30px;box-shadow:0 14px 34px -12px rgba(5,6,40,.6)}
 }
 @media(min-width:821px){#hero .btn.second{background:rgba(255,255,255,.6);color:var(--encre)}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
@@ -110,12 +110,12 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
   <div class="cta"><a class="btn" href="#contact">Nous écrire</a><a class="btn second" href="#films">Voir nos films</a></div></div>
 </div></section>
 
-<section id="idee" data-ton="nuit"><p data-mots>Vos clients passent leur soirée sur leur téléphone. Autant qu'ils tombent sur vous.</p></section>
+<section id="idee" data-ton="nuit"><p data-mots>Vos clients sont sur leur téléphone. Soyez-y.</p></section>
 
 <section id="services" data-ton="nuit" aria-label="Services"><div class="fixe">
-  <article class="pas on"><h2>On crée la vidéo.</h2><p>Vous envoyez quelques photos et votre logo. On écrit, on anime, on pose une voix. Vertical, sous-titré, compris même sans le son.</p></article>
-  <article class="pas"><h2>On la met devant les bonnes personnes.</h2><p>On règle et on gère vos campagnes Facebook et Instagram, autour de votre zone ou partout en France.</p></article>
-  <article class="pas"><h2>On garde ce qui marche.</h2><p>On compare plusieurs accroches, on coupe ce que les gens passent, et vous recevez un rapport simple, sans jargon.</p></article>
+  <article class="pas on"><h2>On crée la vidéo.</h2><p>À partir de vos photos, sans tournage.</p></article>
+  <article class="pas"><h2>On la diffuse.</h2><p>Facebook et Instagram, dans votre zone ou partout en France.</p></article>
+  <article class="pas"><h2>On garde ce qui marche.</h2><p>On teste plusieurs accroches et on coupe le reste.</p></article>
 </div></section>
 
 <section id="films" data-ton="nuit">
