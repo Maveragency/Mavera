@@ -57,13 +57,13 @@ h1{font-size:clamp(44px,5.2vw,86px)}
 .pas p{margin-top:22px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:36ch}
 
 #films{color:#fff;padding:16vh 0 44vh}
-#films .tete{padding:0 var(--g);max-width:1100px}#films .tete p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:44ch}
+#films .tete{padding:0 var(--g);display:grid;grid-template-columns:1fr auto;align-items:end}.fl{display:flex;gap:10px}.fl button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}.fl button:hover{background:rgba(255,255,255,.26)}#films .tete p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:44ch}
 .rail{margin-top:56px;display:flex;gap:20px;padding:10px var(--g) 30px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--g);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .film{flex:0 0 clamp(250px,22vw,360px);scroll-snap-align:start}
 .film .cadre{position:relative;aspect-ratio:9/16;clip-path:inset(0 round 30px);background:#0a0b26;transform:translateZ(0)}
 .film video{border-radius:30px;opacity:.999;width:100%;height:100%;object-fit:cover;display:block}
 .film button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,rgba(5,6,26,0) 55%,rgba(5,6,26,.75));color:#fff;font:560 17px/1 Geist;cursor:pointer;display:flex;align-items:flex-end;padding:24px;gap:12px;transition:opacity .3s}.film button i{width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .3s}.film button:hover i{transform:scale(1.1)}.film button span{align-self:flex-end;line-height:52px}.film.on button{opacity:0;pointer-events:none}
-.film h3{font-size:22px;letter-spacing:-.03em;margin:20px 4px 4px}.film p{margin:0 4px;color:#b3b6e2;font-size:16px}
+.film h3{font-size:22px;letter-spacing:-.03em;margin:20px 4px 4px}
 
 #methode{padding:22vh var(--g) 8vh}
 #methode h2{max-width:13ch}
@@ -83,13 +83,13 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
 .mbar{display:none}
 
 @media(max-width:820px){
- nav a:not(.btn){display:none}nav .btn{min-height:42px;padding:0 18px}
+ nav{display:none}
  #hero{justify-content:space-between;padding-top:104px;padding-bottom:max(28px,env(safe-area-inset-bottom))}#hero .bloc{margin:0;display:contents}h1{font-size:clamp(34px,11.6vw,64px)}
- #hero .bas{margin-top:auto}#hero p{margin:0 0 18px;font-size:18px;color:var(--encre);max-width:30ch}#hero .cta .btn{flex:1;padding:0 14px;font-size:16px}#hero .btn.second{background:rgba(255,255,255,.55);color:var(--encre)}
+ #hero .bas{margin-top:auto}#hero .bas{text-align:center}#hero p{margin:0 auto 18px;font-size:17px;color:var(--encre)}#hero .cta .btn{width:100%}#hero .btn.second{display:none}h1{text-align:center}header{justify-content:center}
  #idee{min-height:200vh}
- .pas{width:auto;right:var(--g);bottom:calc(100px + env(safe-area-inset-bottom));text-align:center}.pas p{margin:10px auto 0;font-size:17px;max-width:30ch}.pas h2{font-size:clamp(32px,9.4vw,44px)}
- .film{flex-basis:74vw}.rail{margin-top:36px;gap:14px}
- #methode{padding-top:18vh}ol li{grid-template-columns:36px 1fr;gap:6px 10px;padding:26px 0}ol p{grid-column:2}
+ .pas{width:auto;right:var(--g);bottom:calc(100px + env(safe-area-inset-bottom));text-align:center}.pas p{display:none}.pas h2{font-size:clamp(36px,10.4vw,48px)}
+ .film{flex-basis:74vw}.rail{margin-top:26px;gap:14px}.fl{display:none!important}#films .tete{display:block;text-align:center}#films .tete p{margin:10px auto 0}#methode h2,#questions h2{text-align:center;max-width:none}#contact{text-align:center;align-items:center}#contact h2{font-size:clamp(44px,13vw,60px)}#contact p{margin:16px 0 26px}#contact .cta{width:100%}.direct{justify-content:center}header{transition:opacity .4s}header.haut{opacity:0;pointer-events:none}
+ #methode{padding-top:18vh}ol{margin-top:5vh}ol li{grid-template-columns:32px 1fr;gap:0 8px;padding:24px 0}ol p{display:none}ol h3{font-size:clamp(23px,6.4vw,30px)}
  #questions{grid-template-columns:1fr}
  #contact{justify-content:flex-end;padding-bottom:40px;min-height:100svh}#contact .cta .btn{width:100%}
  .mbar{display:block;position:fixed;z-index:19;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.1,.9,.1,1),opacity .3s,visibility 0s .5s}.mbar.vu{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}.mbar .btn{white-space:nowrap;min-height:54px;padding:0 30px;box-shadow:0 14px 34px -12px rgba(5,6,40,.6)}
@@ -107,46 +107,46 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
 <main>
 <section id="hero" data-ton="jour"><div class="bloc">
   <h1>Votre activité mérite d'être vue.</h1>
-  <div class="bas"><p>Des vidéos publicitaires et des pubs Facebook et Instagram, sans tournage.</p>
+  <div class="bas"><p>Vidéos pub, Facebook et Instagram.</p>
   <div class="cta"><a class="btn" href="#contact">Nous écrire</a><a class="btn second" href="#films">Voir nos films</a></div></div>
 </div></section>
 
-<section id="idee" data-ton="nuit"><p data-mots>Vos clients sont sur leur téléphone. Soyez-y.</p></section>
+<section id="idee" data-ton="nuit"><p data-mots>Vos clients sont ici.</p></section>
 
 <section id="services" data-ton="nuit" aria-label="Services"><div class="fixe">
-  <article class="pas on"><h2>On crée la vidéo.</h2><p>À partir de vos photos, sans tournage.</p></article>
-  <article class="pas"><h2>On la diffuse.</h2><p>Facebook et Instagram, dans votre zone ou partout en France.</p></article>
-  <article class="pas"><h2>On garde ce qui marche.</h2><p>On teste plusieurs accroches et on coupe le reste.</p></article>
+  <article class="pas on"><h2>On crée la vidéo.</h2><p>Avec vos photos, sans tournage.</p></article>
+  <article class="pas"><h2>On la diffuse.</h2><p>Facebook et Instagram, près de chez vous ou partout.</p></article>
+  <article class="pas"><h2>On garde ce qui marche.</h2><p>Et on coupe le reste.</p></article>
 </div></section>
 
 <section id="films" data-ton="nuit">
-  <div class="tete"><h2>Nos films.</h2><p>Réalisés pour MAVERA, sans caméra. C'est ce qu'on peut faire pour vous, avec votre marque. Mettez le son.</p></div>
+  <div class="tete"><h2>Nos films.</h2><div class="fl"><button aria-label="Films précédents"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Films suivants"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><p>Créés pour MAVERA. Mettez le son.</p></div>
   <div class="rail" tabindex="0" aria-label="Films MAVERA">
-    <article class="film"><div class="cadre"><video poster="media/nuit.jpg" preload="none" playsinline src="media/nuit.mp4"></video><button aria-label="Lire le film Après 19 heures"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i><span>Lire</span></button></div><h3>Après 19 heures</h3><p>Ce qui se passe quand vous fermez.</p></article>
-    <article class="film"><div class="cadre"><video poster="media/idee.jpg" preload="none" playsinline src="media/idee.mp4"></video><button aria-label="Lire le film Une seule idée"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i><span>Lire</span></button></div><h3>Une seule idée</h3><p>Pourquoi on enlève presque tout.</p></article>
-    <article class="film"><div class="cadre"><video poster="media/test.jpg" preload="none" playsinline src="media/test.mp4"></video><button aria-label="Lire le film Laquelle&nbsp;?"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i><span>Lire</span></button></div><h3>Laquelle&nbsp;?</h3><p>Trois pubs, une phrase de différence.</p></article>
-    <article class="film"><div class="cadre"><video poster="media/photo.jpg" preload="none" playsinline src="media/photo.mp4"></video><button aria-label="Lire le film Trois photos"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i><span>Lire</span></button></div><h3>Trois photos</h3><p>De votre galerie à la publicité.</p></article>
+    <article class="film"><div class="cadre"><video poster="media/nuit.jpg" preload="none" playsinline src="media/nuit.mp4"></video><button aria-label="Lire le film Après 19 heures"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Après 19 heures</h3></article>
+    <article class="film"><div class="cadre"><video poster="media/test.jpg" preload="none" playsinline src="media/test.mp4"></video><button aria-label="Lire le film Laquelle&nbsp;?"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Laquelle&nbsp;?</h3></article>
+    <article class="film"><div class="cadre"><video poster="media/photo.jpg" preload="none" playsinline src="media/photo.mp4"></video><button aria-label="Lire le film Trois photos"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Trois photos</h3></article>
+    <article class="film"><div class="cadre"><video poster="media/idee.jpg" preload="none" playsinline src="media/idee.mp4"></video><button aria-label="Lire le film Une seule idée"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Une seule idée</h3></article>
   </div>
 </section>
 
-<section id="methode" data-ton="jour"><h2>Du premier message à la première pub.</h2>
+<section id="methode" data-ton="jour"><h2>Comment ça se passe.</h2>
 <ol>
-  <li><b>1</b><h3>On fait connaissance</h3><p>Un appel de 20 minutes&nbsp;: votre activité, votre zone, les clients que vous cherchez.</p></li>
-  <li><b>2</b><h3>On écrit avec vous</h3><p>Vous validez l'idée et les accroches avant qu'on produise quoi que ce soit.</p></li>
-  <li><b>3</b><h3>On crée et on lance</h3><p>Animation, voix, sous-titres, puis mise en ligne sur Facebook et Instagram.</p></li>
-  <li><b>4</b><h3>On suit et on ajuste</h3><p>Chaque semaine, on regarde ce qui retient les gens et on améliore la suite.</p></li>
+  <li><b>1</b><h3>On s'appelle 20 minutes.</h3><p>Votre activité, votre zone, vos clients.</p></li>
+  <li><b>2</b><h3>On écrit, vous validez.</h3><p>Rien n'est produit sans votre accord.</p></li>
+  <li><b>3</b><h3>On crée et on lance.</h3><p>Animation, voix, sous-titres, mise en ligne.</p></li>
+  <li><b>4</b><h3>On ajuste chaque semaine.</h3><p>On garde ce qui retient les gens.</p></li>
 </ol></section>
 
 <section id="questions" data-ton="jour"><h2>Vos questions.</h2><div>
-  <details><summary>Dois-je filmer quelque chose&nbsp;?</summary><p>Non. On ne se déplace pas pour tourner chez vous. On part de vos photos, de votre logo et de ce que vous faites de mieux. Si vous avez déjà des vidéos, on peut s'en servir.</p></details>
-  <details><summary>Pour quelles activités ça fonctionne&nbsp;?</summary><p>Pour toute entreprise qui cherche des clients, en local ou en ligne. Si votre cas s'y prête mal, on vous le dit dès le premier appel.</p></details>
-  <details><summary>Qui paie la publicité Facebook et Instagram&nbsp;?</summary><p>Le budget publicitaire est versé directement à Meta depuis votre compte. Notre prestation est facturée à part. Pendant l'appel, on vous conseille un budget adapté.</p></details>
-  <details><summary>Faut-il déjà un compte Facebook ou Instagram&nbsp;?</summary><p>Il faut une page professionnelle. Si vous n'en avez pas, on la crée avec vous.</p></details>
-  <details><summary>Quand verrai-je des résultats&nbsp;?</summary><p>Cela dépend de votre activité, de votre zone et de votre budget, donc on ne vous promet pas de chiffre. On suit chaque semaine et on ajuste dès les premiers jours.</p></details>
+  <details><summary>Je dois filmer&nbsp;?</summary><p>Non. On part de vos photos et de votre logo. Si vous avez déjà des vidéos, on peut s'en servir.</p></details>
+  <details><summary>C'est pour quel métier&nbsp;?</summary><p>Toute entreprise qui cherche des clients. Si votre cas s'y prête mal, on vous le dit dès l'appel.</p></details>
+  <details><summary>Et le budget pub&nbsp;?</summary><p>Vous le payez directement à Meta, depuis votre compte. Notre prestation est facturée à part.</p></details>
+  <details><summary>Il me faut une page&nbsp;?</summary><p>Oui, une page professionnelle. Si vous n'en avez pas, on la crée avec vous.</p></details>
+  <details><summary>Quels résultats&nbsp;?</summary><p>Cela dépend de votre activité, de votre zone et de votre budget. On ne promet pas de chiffre, on suit et on ajuste chaque semaine.</p></details>
 </div></section>
 
 <section id="contact" data-ton="nuit"><h2>Parlons de vous.</h2>
-  <p>20 minutes, sans engagement. On regarde votre activité et on vous dit franchement ce qu'on ferait à votre place.</p>
+  <p>20 minutes, sans engagement.</p>
   <div class="cta"><a class="btn lime" href="https://wa.me/33782857353?text=Bonjour%20MAVERA%2C%20je%20voudrais%20en%20savoir%20plus%20sur%20vos%20vid%C3%A9os%20pub.%20Mon%20activit%C3%A9%20%3A%20" target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn verre" href="mailto:maveraagency88@gmail.com?subject=Demande%20d%27information&amp;body=Bonjour%2C%0A%0AMon%20activit%C3%A9%20%3A%20%0AMa%20ville%20%3A%20%0A%0AJe%20voudrais%20en%20savoir%20plus%20sur%20vos%20vid%C3%A9os%20pub.">Envoyer un e-mail</a></div>
   <div class="direct"><a href="tel:+33782857353">07 82 85 73 53</a><a href="https://instagram.com/mavera_marketing" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@mavera_marketing" target="_blank" rel="noopener">TikTok</a></div>
 </section>
