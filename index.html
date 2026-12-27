@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MAVERA, vidéos publicitaires et pubs Facebook et Instagram</title>
 <meta name="description" content="MAVERA crée vos vidéos publicitaires et gère vos pubs Facebook et Instagram. Sans tournage : on part de vos photos, on écrit, on anime, on diffuse.">
-<meta name="theme-color" content="#E3E5F3">
+<meta name="theme-color" content="#070822">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="MAVERA">
 <meta property="og:title" content="MAVERA. Votre activité mérite d'être vue."><meta property="og:description" content="Vidéos publicitaires et pubs Facebook et Instagram. Sans tournage, à partir de vos photos.">
 <meta property="og:url" content="https://mavera-agency.fr/"><meta property="og:image" content="https://mavera-agency.fr/og.png"><meta name="twitter:card" content="summary_large_image">
@@ -18,11 +18,11 @@
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
 :root{--encre:#141846;--doux:#3b4072;--clair:#fff;--lav:#a7a9ff;--lime:#CFF25E;--g:clamp(20px,5vw,84px)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:#dfe1f0}
+html{-webkit-text-size-adjust:100%;background:#070822}
 body{font-family:Geist,system-ui,sans-serif;color:var(--encre);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 #scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
-.sans3d body{background:linear-gradient(180deg,#e3e5f3 0,#c4c8e0 12%,#12164c 24%,#05061a 58%,#e3e5f3 70%,#e3e5f3 86%,#12164c 100%)}.sans3d #scene{display:none}
+.sans3d body{background:linear-gradient(180deg,#05061a 0,#12164c 24%,#05061a 58%,#e3e5f3 70%,#e3e5f3 86%,#12164c 100%)}.sans3d #scene{display:none}
 main,header,footer{position:relative;z-index:1}
 h1,h2,h3{font-weight:600;letter-spacing:-.028em;word-spacing:.13em;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(38px,5.6vw,84px)}
@@ -36,18 +36,22 @@ header[data-ton=nuit]{color:#fff}
 .logo{display:flex;align-items:center;gap:10px;font:800 21px/1 Bricolage;letter-spacing:.04em}.logo img{width:34px;height:34px}
 
 nav{display:flex;gap:6px;align-items:center}nav a{padding:10px 16px;font-size:15.5px;font-weight:500;border-radius:99px;transition:background .25s}nav a:not(.btn):hover{background:rgba(130,135,220,.18)}
-.btn,summary,.film h3,nav a{word-spacing:.08em}p{word-spacing:.04em}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--encre);color:#fff;font-weight:560;font-size:17px;letter-spacing:-.01em;transition:transform .25s cubic-bezier(.2,.9,.2,1),background .25s}
+.btn,summary,nav a{word-spacing:.08em}button.btn{border:0;font-family:inherit;cursor:pointer}p{word-spacing:.04em}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--encre);color:#fff;font-weight:560;font-size:17px;letter-spacing:-.01em;transition:transform .25s cubic-bezier(.2,.9,.2,1),background .25s}
 .btn:active{transform:scale(.97)}.btn.lime{background:var(--lime);color:#161a00}.btn.verre{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 nav .btn{min-height:44px;padding:0 20px;font-size:15.5px;margin-left:8px}header[data-ton=nuit] nav .btn{background:var(--lime);color:#161a00}
 
-#hero{min-height:100vh;min-height:100svh;padding:0 var(--g);display:flex;flex-direction:column;justify-content:center}
-#hero .bloc{max-width:min(620px,44vw);margin-top:-17vh}
-h1{font-size:clamp(40px,4.5vw,76px)}
-#hero p{margin:22px 0 30px;font-size:clamp(18px,1.45vw,22px);color:var(--doux);max-width:32ch}
+#couloir{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none;background:#05061a}
+.sanscouloir #couloir,.sanscouloir .choix{display:none!important}.sanscouloir #hero{background:linear-gradient(180deg,rgba(5,6,26,.2),rgba(5,6,26,.85)),url(media/flacon-debut.jpg) 50% 30%/auto 70% no-repeat #05061a}
+#hero{position:relative;min-height:100vh;min-height:100svh;padding:0 var(--g) clamp(28px,5vh,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px;color:#fff}
+#hero .bloc{max-width:min(600px,37vw)}
+h1{font-size:clamp(38px,3.7vw,64px)}
+#hero p{margin:16px 0 26px;font-size:clamp(17px,1.3vw,20px);color:#d5d8f6;max-width:32ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+.choix{display:grid;gap:2px;width:min(250px,22vw)}.choix button{position:relative;border:0;background:none;color:#fff;font:500 16px/1 Geist;letter-spacing:-.01em;text-align:left;padding:15px 0 16px;cursor:pointer;opacity:.62;transition:opacity .3s}.choix button:hover,.choix button[aria-pressed=true]{opacity:1}
+.choix button::before,.choix button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgba(255,255,255,.22)}.choix button::after{background:#fff;transform:scaleX(0);transform-origin:0 50%}.choix button[aria-pressed=true]::after{transform:none}.choix button.auto[aria-pressed=true]::after{animation:file 6s linear}@keyframes file{from{transform:scaleX(0)}}
 
 #idee{min-height:230vh;color:#fff;padding:0 var(--g)}
-#idee p{position:sticky;top:0;min-height:100vh;display:grid;place-content:center;max-width:16ch;margin:0 auto;text-align:center;font-size:clamp(40px,6.6vw,104px);font-weight:600;letter-spacing:-.028em;word-spacing:.13em;line-height:1.04}
+#idee p{text-shadow:0 0 60px rgba(5,6,26,.75),0 2px 24px rgba(5,6,26,.5);position:sticky;top:0;min-height:100vh;display:grid;place-content:center;max-width:16ch;margin:0 auto;text-align:center;font-size:clamp(40px,6.6vw,104px);font-weight:600;letter-spacing:-.028em;word-spacing:.13em;line-height:1.04}
 
 #idee i{font-style:normal;text-wrap:balance}#idee span{display:inline-block;opacity:0}
 #services{height:420vh;color:#fff}
@@ -56,14 +60,23 @@ h1{font-size:clamp(40px,4.5vw,76px)}
 .pas.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .pas p{margin-top:22px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:36ch}
 
-#films{color:#fff;padding:16vh 0 44vh}
-#films .tete{padding:0 var(--g);display:grid;grid-template-columns:1fr auto;align-items:end}.fl{display:flex;gap:10px}.fl button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}.fl button:hover{background:rgba(255,255,255,.26)}#films .tete p{margin-top:20px;font-size:clamp(17px,1.4vw,21px);color:#dcdeff;max-width:44ch}
-.rail{margin-top:56px;display:flex;gap:20px;padding:10px var(--g) 30px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--g);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.film{flex:0 0 clamp(250px,22vw,360px);scroll-snap-align:start}
-.film .cadre{position:relative;aspect-ratio:9/16;clip-path:inset(0 round 30px);background:#0a0b26;transform:translateZ(0)}
-.film video{border-radius:30px;opacity:.999;width:100%;height:100%;object-fit:cover;display:block}
-.film button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,rgba(5,6,26,0) 55%,rgba(5,6,26,.75));color:#fff;font:560 17px/1 Geist;cursor:pointer;display:flex;align-items:flex-end;padding:24px;gap:12px;transition:opacity .3s}.film button i{width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .3s}.film button:hover i{transform:scale(1.1)}.film button span{align-self:flex-end;line-height:52px}.film.on button{opacity:0;pointer-events:none}
-.film h3{font-size:22px;letter-spacing:-.03em;margin:20px 4px 4px}
+#films{color:#fff;padding:8vh 0 26vh}
+.salle{--c:250,150,70;position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:clip;overflow-clip-margin:0px;display:grid;grid-template-rows:1fr auto;perspective:1500px;outline-offset:-6px}
+.fonds{position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 11%,#000 95%,transparent);mask:linear-gradient(transparent,#000 11%,#000 95%,transparent)}
+.fond{--f:250,150,70;position:absolute;inset:0;background:radial-gradient(52% 62% at 50% 40%,rgba(var(--f),.62),rgba(var(--f),.16) 58%,transparent 82%),linear-gradient(180deg,transparent 70%,rgba(var(--f),.20) 72%,transparent 96%),#06071c;clip-path:polygon(0 0,0 0,0 0,0 0)}
+.salle .tete{position:absolute;z-index:4;left:var(--g);top:13%;max-width:25vw}.salle .tete h2{font-size:clamp(34px,3.2vw,54px)}.salle .tete p{margin-top:12px;font-size:clamp(16px,1.2vw,19px);color:#e2e4fb}
+.geant{position:absolute;z-index:1;left:0;right:0;top:40%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--trou,30vw);align-items:baseline;white-space:nowrap;font:800 100px/1 Bricolage;letter-spacing:-.03em;color:#fff;transition:opacity .5s;pointer-events:none}.geant span{justify-self:start}.geant span:first-child{justify-self:end}
+.podium{position:absolute;z-index:2;left:50%;top:9%;height:62%;aspect-ratio:9/16;transform:translateX(-50%);transform-style:preserve-3d;transition:height .7s cubic-bezier(.16,.9,.16,1),top .7s cubic-bezier(.16,.9,.16,1)}
+.tourne{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cadre{position:absolute;inset:0;transform-style:preserve-3d}
+.cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:clamp(18px,1.9vw,28px);background:#0a0b26;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 90px rgba(var(--c),.42),0 40px 80px -30px rgba(0,0,0,.7)}
+.cadre canvas{position:absolute;left:0;top:calc(100% + 10px);width:100%;height:100%;transform:scaleY(-1);border-radius:clamp(18px,1.9vw,28px);opacity:.42;filter:blur(3px);-webkit-mask:linear-gradient(transparent 58%,#000);mask:linear-gradient(transparent 58%,#000);pointer-events:none}
+.voile{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;border-radius:28px;cursor:pointer;display:grid;place-items:center}.voile i,.lire i{display:grid;place-items:center}.voile i{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .3s,background .3s}.voile:hover i{transform:scale(1.08);background:rgba(255,255,255,.32)}
+.joue .voile{display:none}.joue .geant{opacity:.12}.joue .podium{top:8%;height:70%}
+.fiche{position:absolute;z-index:4;left:var(--g);bottom:calc(16% + 62px);max-width:24vw}.num{font-size:15px;color:#e2e4fb;font-variant-numeric:tabular-nums}.num{display:block;margin-bottom:14px}.fiche h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.joue .lire i{display:none}
+.fleches{position:absolute;z-index:4;right:var(--g);bottom:calc(16% + 62px);display:flex;gap:10px}.fleches button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}.fleches button:hover{background:rgba(255,255,255,.3)}
+.bande{position:relative;z-index:4;grid-row:2;display:flex;gap:10px;padding:12px var(--g) 26px;overflow-x:auto;scrollbar-width:none;align-items:flex-end}.bande::-webkit-scrollbar{display:none}.bande::before,.bande::after{content:'';margin:auto}
+.bande a{flex:none;width:54px;height:96px;border-radius:12px;opacity:.55;transition:opacity .3s,transform .4s cubic-bezier(.16,.9,.16,1),box-shadow .3s}.bande img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}.bande a:hover{opacity:1}.bande a[aria-current]{opacity:1;transform:translateY(-8px);box-shadow:0 0 0 2px #06071c,0 0 0 4px #fff}
 
 #methode{padding:22vh var(--g) 8vh}
 #methode h2{max-width:13ch}
@@ -84,32 +97,39 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
 
 @media(max-width:820px){
  nav{display:none}
- #hero{justify-content:space-between;padding-top:max(64px,9svh);padding-bottom:max(28px,env(safe-area-inset-bottom))}#hero .bloc{margin:0;display:contents}h1{font-size:clamp(32px,10.6vw,60px);line-height:1.08}
- #hero .bas{margin-top:auto}#hero .bas{text-align:center}#hero p{margin:0 auto 18px;font-size:17px;color:var(--encre)}#hero .cta .btn{width:100%}#hero .btn.second{display:none}h1{text-align:center}header{justify-content:center}
+ #hero{flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;padding-top:max(76px,10svh);padding-bottom:max(24px,env(safe-area-inset-bottom))}#hero .bloc{max-width:none;display:contents}h1{font-size:clamp(32px,9.6vw,56px);line-height:1.06;text-align:center}
+ .choix{order:2;margin-top:auto;width:100%;grid-template-columns:repeat(3,1fr);gap:10px}.choix button{font-size:13.5px;padding:14px 0 12px;text-align:center;white-space:nowrap}
+ #hero .bas{order:3;text-align:center;margin-top:14px}#hero p{margin:0 auto 14px;font-size:16px}#hero .cta .btn{width:100%}#hero .btn.second{display:none}header{justify-content:center}
  #idee{min-height:200vh}
  .pas{width:auto;right:var(--g);bottom:calc(100px + env(safe-area-inset-bottom));text-align:center}.pas p{display:none}.pas h2{font-size:clamp(36px,10.4vw,48px)}
- .film{flex-basis:74vw}.rail{margin-top:26px;gap:14px}.fl{display:none!important}#films .tete{display:block;text-align:center}#films .tete p{margin:10px auto 0}#methode h2,#questions h2{text-align:center;max-width:none}#contact{text-align:center;align-items:center}#contact h2{font-size:clamp(44px,13vw,60px)}#contact p{margin:16px 0 26px}#contact .cta{width:100%}.direct{justify-content:center}header{transition:opacity .4s}header.haut{opacity:0;pointer-events:none}
+ .salle{max-height:none;min-height:560px}.salle .tete{left:0;right:0;top:11%;max-width:none;text-align:center}.salle .tete h2{font-size:clamp(30px,8.4vw,42px)}.salle .tete p{margin-top:4px;font-size:15px}
+ .geant{top:25%;display:flex;justify-content:center}.podium{top:30.5%;height:38.5%}.joue .podium{top:9%;height:66%}.joue .tete{opacity:0}.joue .geant{opacity:0}.salle .tete{transition:opacity .3s}
+ .fiche{left:0;right:0;bottom:calc(92px + 34px);max-width:none;text-align:center;padding:0 var(--g)}.num{display:none}.fiche .btn{min-height:52px}.fleches{left:var(--g);right:var(--g);bottom:auto;top:47%;justify-content:space-between;pointer-events:none}.fleches button{width:46px;height:46px;pointer-events:auto}.joue .fleches{display:none}
+ .bande{padding:10px var(--g) 18px;gap:8px}.bande a{width:42px;height:75px;border-radius:9px}.bande img{border-radius:9px}
+ #methode h2,#questions h2{text-align:center;max-width:none}#contact{text-align:center;align-items:center}#contact h2{font-size:clamp(44px,13vw,60px)}#contact p{margin:16px 0 26px}#contact .cta{width:100%}.direct{justify-content:center}
  #methode{padding-top:18vh}ol{margin-top:5vh}ol li{grid-template-columns:32px 1fr;gap:0 8px;padding:24px 0}ol p{display:none}ol h3{font-size:clamp(20px,5.75vw,30px)}
  #questions{grid-template-columns:1fr}
  #contact{justify-content:flex-end;padding-bottom:40px;min-height:100svh}#contact .cta .btn{width:100%}
  .mbar{display:block;position:fixed;z-index:19;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.1,.9,.1,1),opacity .3s,visibility 0s .5s}.mbar.vu{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}.mbar .btn{white-space:nowrap;min-height:54px;padding:0 30px;box-shadow:0 14px 34px -12px rgba(5,6,40,.6)}
 }
-@media(min-width:821px){#hero .btn.second{background:rgba(255,255,255,.6);color:var(--encre)}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<header data-ton="jour">
+<canvas id="couloir" aria-hidden="true"></canvas>
+<header data-ton="nuit">
   <a class="logo" href="#hero" aria-label="MAVERA, accueil"><img class="lj" src="logo.svg" alt=""><img class="ln" src="logo-nuit.svg" alt="">MAVERA</a>
   <nav aria-label="Navigation"><a href="#services">Services</a><a href="#films">Films</a><a href="#methode">Méthode</a><a class="btn" href="#contact">Nous écrire</a></nav>
 </header>
 <main>
-<section id="hero" data-ton="jour"><div class="bloc">
+<section id="hero" data-ton="nuit"><div class="bloc">
   <h1>Votre activité mérite d'être vue.</h1>
   <div class="bas"><p>Vidéos pub, Facebook et Instagram.</p>
-  <div class="cta"><a class="btn" href="#contact">Nous écrire</a><a class="btn second" href="#films">Voir nos films</a></div></div>
-</div></section>
+  <div class="cta"><a class="btn lime" href="#contact">Nous écrire</a><a class="btn verre second" href="#films">Voir nos films</a></div></div>
+</div>
+<div class="choix" role="group" aria-label="Film affiché"><button type="button" aria-pressed="true">Le flacon</button><button type="button" aria-pressed="false">Après 19 heures</button><button type="button" aria-pressed="false">Le savoir-faire</button></div>
+</section>
 
 <section id="idee" data-ton="nuit"><p data-mots>Vos clients sont ici.</p></section>
 
@@ -120,24 +140,30 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
 </div></section>
 
 <section id="films" data-ton="nuit">
-  <div class="tete"><h2>Nos films.</h2><div class="fl"><button aria-label="Films précédents"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Films suivants"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><p>Créés pour MAVERA. Mettez le son.</p></div>
-  <div class="rail" tabindex="0" aria-label="Films MAVERA">
-    <article class="film"><div class="cadre"><video poster="media/chaud.jpg" preload="none" playsinline src="media/chaud.mp4"></video><button aria-label="Lire le film 14 degrés"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>14 degrés</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/chaise.jpg" preload="none" playsinline src="media/chaise.mp4"></video><button aria-label="Lire le film Le savoir-faire"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Le savoir-faire</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/vitrine.jpg" preload="none" playsinline src="media/vitrine.mp4"></video><button aria-label="Lire le film La vitrine"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>La vitrine</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/flacon.jpg" preload="none" playsinline src="media/flacon.mp4"></video><button aria-label="Lire le film Le flacon"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Le flacon</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/secondes.jpg" preload="none" playsinline src="media/secondes.mp4"></video><button aria-label="Lire le film Trois secondes"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Trois secondes</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/lisez.jpg" preload="none" playsinline src="media/lisez.mp4"></video><button aria-label="Lire le film Lisez ceci"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Lisez ceci</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/son.jpg" preload="none" playsinline src="media/son.mp4"></video><button aria-label="Lire le film Coupez le son"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Coupez le son</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/fil.jpg" preload="none" playsinline src="media/fil.mp4"></video><button aria-label="Lire le film Le fil"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Le fil</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/nuit.jpg" preload="none" playsinline src="media/nuit.mp4"></video><button aria-label="Lire le film Après 19 heures"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Après 19 heures</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/bouche.jpg" preload="none" playsinline src="media/bouche.mp4"></video><button aria-label="Lire le film Le bouche-à-oreille"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Le bouche-à-oreille</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/prix.jpg" preload="none" playsinline src="media/prix.mp4"></video><button aria-label="Lire le film Combien ça coûte&nbsp;?"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Combien ça coûte&nbsp;?</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/test.jpg" preload="none" playsinline src="media/test.mp4"></video><button aria-label="Lire le film Laquelle&nbsp;?"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Laquelle&nbsp;?</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/bouton.jpg" preload="none" playsinline src="media/bouton.mp4"></video><button aria-label="Lire le film Le bouton"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Le bouton</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/photo.jpg" preload="none" playsinline src="media/photo.mp4"></video><button aria-label="Lire le film Trois photos"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Trois photos</h3></article>
-    <article class="film"><div class="cadre"><video poster="media/idee.jpg" preload="none" playsinline src="media/idee.mp4"></video><button aria-label="Lire le film Une seule idée"><i><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i></button></div><h3>Une seule idée</h3></article>
+<div class="salle rail" role="group" aria-label="Films MAVERA">
+  <div class="fonds" aria-hidden="true"><div class="fond"></div><div class="fond"></div></div>
+  <div class="tete"><h2>Nos films.</h2><p>Créés pour MAVERA. Mettez le son.</p></div>
+  <div class="geant" aria-hidden="true"></div>
+  <div class="podium"><div class="tourne"><div class="cadre"><canvas width="135" height="240" aria-hidden="true"></canvas><video playsinline preload="none"></video><button class="voile" type="button" aria-label="Lire ce film avec le son"><i><svg width="24" height="26" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#fff"/></svg></i></button></div><div class="cadre"><canvas width="135" height="240" aria-hidden="true"></canvas><video playsinline preload="none"></video><button class="voile" type="button" aria-label="Lire ce film avec le son"><i><svg width="24" height="26" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#fff"/></svg></i></button></div></div></div>
+  <div class="fiche"><span class="num"></span><h3 aria-live="polite"></h3><button class="btn lime lire" type="button"><i><svg width="15" height="17" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#161a00"/></svg></i><span>Lire avec le son</span></button></div>
+  <div class="fleches"><button class="prec" type="button" aria-label="Film précédent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="suiv" type="button" aria-label="Film suivant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="bande" role="group" aria-label="Choisir un film">
+    <a href="media/flacon.mp4" data-nom="Le flacon" data-titre="Le|flacon" data-c="214,138,70" aria-label="Le flacon"><img src="media/flacon.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/chaise.mp4" data-nom="Le savoir-faire" data-titre="Le savoir-|faire" data-c="236,190,64" aria-label="Le savoir-faire"><img src="media/chaise.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/nuit.mp4" data-nom="Après 19 heures" data-titre="Après|19 heures" data-c="92,86,255" aria-label="Après 19 heures"><img src="media/nuit.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/chaud.mp4" data-nom="14 degrés" data-titre="14|degrés" data-c="112,146,196" aria-label="14 degrés"><img src="media/chaud.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/lisez.mp4" data-nom="Lisez ceci" data-titre="Lisez|ceci" data-c="168,172,196" aria-label="Lisez ceci"><img src="media/lisez.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/test.mp4" data-nom="Laquelle&nbsp;?" data-titre="Laquelle|?" data-c="110,84,255" aria-label="Laquelle&nbsp;?"><img src="media/test.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/photo.mp4" data-nom="Trois photos" data-titre="Trois|photos" data-c="74,96,255" aria-label="Trois photos"><img src="media/photo.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/secondes.mp4" data-nom="Trois secondes" data-titre="Trois|secondes" data-c="64,70,240" aria-label="Trois secondes"><img src="media/secondes.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/bouton.mp4" data-nom="Le bouton" data-titre="Le|bouton" data-c="150,160,235" aria-label="Le bouton"><img src="media/bouton.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/idee.mp4" data-nom="Une seule idée" data-titre="Une seule|idée" data-c="124,116,250" aria-label="Une seule idée"><img src="media/idee.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/son.mp4" data-nom="Coupez le son" data-titre="Coupez|le son" data-c="222,140,92" aria-label="Coupez le son"><img src="media/son.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/vitrine.mp4" data-nom="La vitrine" data-titre="La|vitrine" data-c="120,110,255" aria-label="La vitrine"><img src="media/vitrine.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/prix.mp4" data-nom="Combien ça coûte&nbsp;?" data-titre="Combien|ça coûte ?" data-c="140,128,250" aria-label="Combien ça coûte&nbsp;?"><img src="media/prix.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
+    <a href="media/bouche.mp4" data-nom="Le bouche-à-oreille" data-titre="Le bouche-|à-oreille" data-c="150,205,60" aria-label="Le bouche-à-oreille"><img src="media/bouche.jpg" width="54" height="96" alt="" loading="lazy" decoding="async"></a>
   </div>
+</div>
 </section>
 
 <section id="methode" data-ton="jour"><h2>Comment ça se passe.</h2>
@@ -164,6 +190,7 @@ footer{color:#aeb1de;padding:26px var(--g) max(30px,env(safe-area-inset-bottom))
 </main>
 <footer data-ton="nuit"><span>© 2026 MAVERA</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></footer>
 <div class="mbar"><a class="btn lime" href="https://wa.me/33782857353?text=Bonjour%20MAVERA%2C%20je%20voudrais%20en%20savoir%20plus%20sur%20vos%20vid%C3%A9os%20pub.%20Mon%20activit%C3%A9%20%3A%20" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
-<script src="app.js" defer></script>
+<script src="couloir.js?v=27dec" defer></script>
+<script src="app.js?v=27dec" defer></script>
 </body>
 </html>
