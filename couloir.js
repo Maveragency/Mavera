@@ -112,14 +112,14 @@ function demarre() {
   const rafraichit = i => { const F = FILMS[i], v = F.v; if (v && v.readyState >= 2 && (F.neuf || (F.sans && !v.paused))) { F.neuf = false; F.vu = true; envoie(F.t, v); } };
 
   /* cadrage calculé sur la mise en page réelle */
-  let L, HH, ech = Math.min(devicePixelRatio || 1, 1.5), cadre = { f: 1.8, y: 0 }, bas = 1, finIdee = 3.3;
-  const PS = [.62, 1.102], ZP = 3, YC = 1.16; let largMot = 8, demi = 4.4, mobile = false;
+  let L, HH, ech = Math.min(devicePixelRatio || 1, innerWidth <= 820 ? 2 : 1.5), cadre = { f: 1.8, y: 0 }, bas = 1, finIdee = 3.3;
+  const PS = [.62, 1.102], ZP = 3, YC = 1.16; let largMot = 8, demi = 4.4, mobile = false, basMot = 1.4;
   function mesure() {
     const l = toile.clientWidth, h = toile.clientHeight; mobile = innerWidth <= 820; const vh = innerHeight;
     if (!L || Math.abs(l - L) > 1 || Math.abs(h - HH) > 130 || !mobile) { L = l; HH = h; toile.width = Math.round(L * ech); toile.height = Math.round(HH * ech); }
-    let haut, bass; if (mobile) { haut = $('#hero h1').getBoundingClientRect().bottom + scrollY + 18; bass = $('.choix').getBoundingClientRect().top + scrollY - 26; } else { haut = 92; bass = vh * .80; }
-    const hp = Math.max(170, Math.min(bass - haut, mobile ? 520 : 760)), cy = (haut + bass) / 2; cadre = { f: hp / HH * ZP / PS[1], y: 1 - 2 * cy / HH };
-    const vis = 2 * 5 * (L / HH) / cadre.f; largMot = Math.min(vis * .93, 10.4); demi = mobile ? 1.5 : borne(largMot / 2 + .12, 2.4, 5.4); bas = hero.offsetHeight / vh; finIdee = (idee.offsetTop + idee.offsetHeight) / vh;
+    let haut, bass; if (mobile) { haut = 116; bass = $('.choix').offsetTop + 46; } else { haut = 92; bass = vh * .80; }
+    const hp = Math.max(170, Math.min(bass - haut, mobile ? Math.min(620, L * 1.22) : 760)), cy = (haut + bass) / 2; cadre = { f: hp / HH * ZP / PS[1], y: 1 - 2 * cy / HH };
+    const vis = 2 * 5 * (L / HH) / cadre.f; largMot = Math.min(vis * .93, 10.4); demi = mobile ? 1.72 : borne(largMot / 2 + .12, 2.4, 5.4); if (mobile) { const hm = largMot / ratio, ph = hm * cadre.f / 5 * HH / 2, y = cy - hp / 2 + ph * .30; basMot = YC + 5 / cadre.f * (1 - 2 * y / HH - cadre.y); } bas = hero.offsetHeight / vh; finIdee = (idee.offsetTop + idee.offsetHeight) / vh;
   }
   addEventListener('resize', mesure); mesure(); document.fonts.load('800 100px Bricolage').then(ecritMot, ecritMot); posters();
   new ResizeObserver(mesure).observe(document.body);
@@ -135,15 +135,15 @@ function demarre() {
   if (SOURIS) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   const chemin = v => v < 1 ? 2.9 * v ** 1.9 : 2.9 + 5.5 * (v - 1) + 2.0 * (v - 1) ** 2;
   function peint(maint) {
-    const T = CALME ? 4 : (maint - t0) / 1000, k = doux(0, .8, v), ba = CALME ? borne((maint - tBascule) / 10) : borne((maint - tBascule) / 1300);
+    const T = CALME ? 4 : (maint - t0) / 1000, va1 = mobile ? v * 1.9 : v, k = doux(0, .8, va1), ba = CALME ? borne((maint - tBascule) / 10) : borne((maint - tBascule) / 1300);
     if (a !== b && ba >= 1) { if (FILMS[a].v && a !== b) FILMS[a].v.pause(); a = b; }
     const enc = a !== b, e = ba * ba * (3 - 2 * ba); rafraichit(a); if (enc) rafraichit(b);
     const w = toile.width, h = toile.height; gl.viewport(0, 0, w, h);
-    const f = mix(cadre.f, mobile ? 1.35 : 1.6, k), der = CALME ? 0 : 1, camx = (sx * .34 + Math.sin(T * .31) * .06 * der) * (1 - k), camz = chemin(v) + (CALME ? 0 : Math.sin(T * .23) * .05 * (1 - k)) - (CALME ? 0 : 1.1 * Math.pow(1 - borne(T / 2.2), 3));
+    const f = mix(cadre.f, mobile ? 1.35 : 1.6, k), der = CALME ? 0 : 1, camx = (sx * .34 + Math.sin(T * .31) * .06 * der) * (1 - k), camz = chemin(va1) + (CALME ? 0 : Math.sin(T * .23) * .05 * (1 - k)) - (CALME ? 0 : 1.1 * Math.pow(1 - borne(T / 2.2), 3));
     gl.uniform2f(U.R, w, h); gl.uniform2f(U.dec, 0, mix(cadre.y, 0, k)); gl.uniform2f(U.PS, ...PS); gl.uniform2f(U.S, demi, mobile ? 4.2 : 3.9); gl.uniform1f(U.f, f); gl.uniform1f(U.px, 2 / h / f); gl.uniform1f(U.T, T % 100);
-    gl.uniform1f(U.allume, CALME ? 99 : camz + Math.pow(T * 1.5, 2.1) * 1.6); gl.uniform1f(U.front, enc ? mix(camz + 24, camz - 3, e) : 99 + camz); gl.uniform1f(U.bascule, enc ? borne(e * 1.9 - .85) : 0); gl.uniform1f(U.fin, doux(finIdee - 2.2, finIdee - .7, v)); gl.uniform1f(U.motA, mobile ? 0 : 1);
+    gl.uniform1f(U.allume, CALME ? 99 : camz + Math.pow(T * 1.5, 2.1) * 1.6); gl.uniform1f(U.front, enc ? mix(camz + 24, camz - 3, e) : 99 + camz); gl.uniform1f(U.bascule, enc ? borne(e * 1.9 - .85) : 0); gl.uniform1f(U.fin, doux(finIdee - 2.2, finIdee - .7, v)); gl.uniform1f(U.motA, 1);
     gl.uniform3f(U.cam, camx, YC + sy * -.05 * (1 - k), camz); gl.uniform3f(U.regard, -camx * .16 + sx * .02, -sy * .012, 0); gl.uniform3f(U.tA, ...FILMS[a].c); gl.uniform3f(U.tB, ...FILMS[b].c);
-    gl.uniform4f(U.P, 0, YC, ZP, ((mobile ? .16 : .20) * Math.sin(T * .5 + .6) * der - sx * .16) * (1 - doux(0, .55, v))); const hm = largMot / ratio; gl.uniform4f(U.M, YC + (.42) - hm / 2, hm, largMot, 5);
+    gl.uniform4f(U.P, 0, YC, ZP, ((mobile ? .16 : .20) * Math.sin(T * .5 + .6) * der - sx * .16) * (1 - doux(0, .55, va1))); const hm = largMot / ratio; gl.uniform4f(U.M, mobile ? basMot : YC + (.42) - hm / 2, hm, largMot, 5);
     [[U.vA, FILMS[a].t], [U.vB, FILMS[b].t], [U.mot, tMot], [U.murs, tMurs]].forEach(([u, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, i); }); gl.activeTexture(gl.TEXTURE0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -169,18 +169,18 @@ if (!couloir) document.documentElement.classList.add('sanscouloir'); else window
 /* =============== 2. La salle des films =============== */
 const salle = $('.salle'); if (!salle) return;
 const liens = $$('.bande a'), fonds = $$('.fond', salle), cadres = $$('.cadre', salle), geant = $('.geant', salle), nom = $('.fiche h3'), num = $('.num'), lire = $('.lire'), bande = $('.bande');
-let ici = -1, k = 0, visible = false, son = false;
+let ici = -1, k = 0, visible = false, son = false; const MOB = () => innerWidth <= 820, tel = l => l.getAttribute('href').replace('media/', 'media/tel/'), affiche = l => tel(l).replace('.mp4', '.jpg');
 const vid = c => $('video', c), rgb = l => l.dataset.c.split(',').map(Number);
 const PENTE = 'polygon(var(--g0) 0, var(--d0) 0, var(--d1) 100%, var(--g1) 100%)';
 function ajuste() { /* le titre se partage de part et d'autre de l'écran : il reste toujours lisible */
   const m = innerWidth <= 820, [a, b] = geant.children; if (!b) return; geant.style.fontSize = '100px'; const la = a.getBoundingClientRect().width || 1, lb = b.getBoundingClientRect().width || 1, lp = $('.podium').offsetWidth;
-  const place = (innerWidth - lp) / 2 - Math.max(22, innerWidth * .032); geant.style.fontSize = (m ? Math.min(100 * innerWidth * .88 / (la + lb + 26), innerHeight * .085) : Math.min(100 * place / Math.max(la, lb), innerHeight * .30)) + 'px'; geant.style.setProperty('--trou', m ? (a.textContent.endsWith('-') ? '0em' : '.24em') : lp + innerWidth * .028 + 'px');
+  const place = (innerWidth - lp) / 2 - Math.max(22, innerWidth * .032); geant.style.fontSize = (m ? Math.min(100 * innerWidth * .88 / (la + lb + 26), Math.min(innerHeight * .125, 84)) : Math.min(100 * place / Math.max(la, lb), innerHeight * .30)) + 'px'; geant.style.setProperty('--trou', m ? (a.textContent.endsWith('-') ? '0em' : '.24em') : lp + innerWidth * .028 + 'px');
 }
 function arrete() { son = false; salle.classList.remove('joue'); for (const c of cadres) { const v = vid(c); v.pause(); v.controls = false; v.muted = true; } lire.lastElementChild.textContent = 'Lire avec le son'; }
-function apercu() { if (son || !visible || CALME || ECO || !SOURIS) return; const v = vid(cadres[k]); v.muted = true; v.loop = true; v.preload = 'auto'; v.play().catch(() => {}); }
+function apercu() { if (son || !visible || CALME || ECO || !(SOURIS || MOB())) return; const v = vid(cadres[k]); if (v.dataset.plein) { delete v.dataset.plein; v.src = tel(liens[ici]); } v.muted = true; v.loop = true; v.preload = 'auto'; v.play().catch(() => {}); }
 function montre(i, sens = 1, anime = true) {
   i = (i + liens.length) % liens.length; if (i === ici) return; arrete(); const l = liens[i], vieux = cadres[k], [r, g, b] = rgb(l); ici = i; k ^= 1; const neuf = cadres[k], v = vid(neuf), titre = l.dataset.nom;
-  v.poster = $('img', l).getAttribute('src'); v.preload = 'none'; v.src = l.getAttribute('href'); neuf.dataset.i = i; neuf.inert = false; vieux.inert = true; neuf.style.zIndex = 2; vieux.style.zIndex = 1;
+  delete v.dataset.plein; v.poster = MOB() ? affiche(l) : $('img', l).getAttribute('src'); v.preload = 'none'; v.src = MOB() ? tel(l) : l.getAttribute('href'); if (MOB()) for (const s of [1, -1]) new Image().src = affiche(liens[(i + s + liens.length) % liens.length]); neuf.dataset.i = i; neuf.inert = false; vieux.inert = true; neuf.style.zIndex = 2; vieux.style.zIndex = 1;
   salle.style.setProperty('--c', `${r},${g},${b}`); const F = fonds[k], G = fonds[k ^ 1]; F.style.setProperty('--f', `${r},${g},${b}`); F.style.zIndex = 1; G.style.zIndex = 0;
   nom.textContent = titre; num.textContent = `${String(i + 1).padStart(2, '0')} / ${liens.length}`; const [ta, tb] = l.dataset.titre.split('|'); geant.innerHTML = ''; const sp = [ta, tb].map(t => { const s = document.createElement('span'); s.textContent = t; geant.append(s); return s; }); ajuste();
   liens.forEach((x, n) => x.toggleAttribute('aria-current', n === i)); const cx = l.offsetLeft - bande.clientWidth / 2 + l.offsetWidth / 2; bande.scrollTo({ left: cx, behavior: anime && !CALME ? 'smooth' : 'auto' });
@@ -190,18 +190,18 @@ function montre(i, sens = 1, anime = true) {
   sp.forEach((s, n) => s.animate([{ transform: `translateX(${(n ? -1 : 1) * 9}vw)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { ...o, delay: anime && !CALME ? 160 : 0 })); reflet(true); if (anime) setTimeout(apercu, 700);
 }
 function joue() {
-  const v = vid(cadres[k]); if (son && !v.paused) { v.pause(); return; } if (!son) { son = true; v.loop = false; try { v.currentTime = 0; } catch {} }
-  salle.classList.add('joue'); v.muted = false; v.controls = true; v.preload = 'auto'; v.play().catch(() => {}); lire.lastElementChild.textContent = 'Pause';
+  const v = vid(cadres[k]); if (son && !v.paused) { v.pause(); return; } if (!son) { son = true; v.loop = false; if (MOB()) { v.dataset.plein = 1; v.src = liens[ici].getAttribute('href'); } try { v.currentTime = 0; } catch {} }
+  salle.classList.add('joue'); v.muted = false; v.controls = !MOB(); v.preload = 'auto'; v.play().catch(() => {}); lire.lastElementChild.textContent = 'Pause';
 }
-cadres.forEach(c => { const v = vid(c); v.addEventListener('ended', () => { arrete(); v.load(); }); v.addEventListener('pause', () => { if (son) lire.lastElementChild.textContent = 'Reprendre'; }); v.addEventListener('play', () => { if (son) lire.lastElementChild.textContent = 'Pause'; }); $('.voile', c).addEventListener('click', joue); });
+cadres.forEach(c => { const v = vid(c); v.addEventListener('ended', () => { arrete(); v.load(); if (MOB()) setTimeout(apercu, 500); }); v.addEventListener('pause', () => { if (son) lire.lastElementChild.textContent = 'Reprendre'; }); v.addEventListener('play', () => { if (son) lire.lastElementChild.textContent = 'Pause'; }); $('.voile', c).addEventListener('click', joue); });
 lire.addEventListener('click', joue); $('.prec').addEventListener('click', () => montre(ici - 1, -1)); $('.suiv').addEventListener('click', () => montre(ici + 1, 1));
 liens.forEach((l, i) => l.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); montre(i, i > ici ? 1 : -1); }));
 salle.addEventListener('keydown', e => { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowRight') { e.preventDefault(); montre(ici + 1, 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); montre(ici - 1, -1); } });
-let x0 = null, y0 = 0; const podium = $('.podium'); podium.addEventListener('touchstart', e => { x0 = son ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+let x0 = null, y0 = 0; const podium = $('.podium'); podium.addEventListener('touchstart', e => { x0 = son && !MOB() ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
 podium.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) { e.preventDefault(); montre(ici + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
 /* reflet au sol : la vraie image du film, retournée */
 let dernier = 0;
-function reflet(force) { for (const c of cadres) { const r = $('canvas', c), g = r.getContext('2d'), v = vid(c), i = c.dataset.i; if (i === undefined) continue; const src = v.readyState >= 2 && (!v.paused || v.currentTime > 0) ? v : $('img', liens[i]); try { g.drawImage(src, 0, 0, r.width, r.height); } catch {} } }
+function reflet(force) { if (MOB()) return; for (const c of cadres) { const r = $('canvas', c), g = r.getContext('2d'), v = vid(c), i = c.dataset.i; if (i === undefined) continue; const src = v.readyState >= 2 && (!v.paused || v.currentTime > 0) ? v : $('img', liens[i]); try { g.drawImage(src, 0, 0, r.width, r.height); } catch {} } }
 function suit(t) { if (!visible) return; requestAnimationFrame(suit); if (t - dernier > 50) { dernier = t; reflet(); } }
 if (SOURIS && !CALME) salle.addEventListener('pointermove', e => { podium.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 12).toFixed(2) + 'deg'); podium.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 5).toFixed(2) + 'deg'); }, { passive: true });
 new IntersectionObserver(([e]) => { const av = visible; visible = e.isIntersecting; if (visible && !av) { requestAnimationFrame(suit); apercu(); } if (!visible) { const v = vid(cadres[k]); v.pause(); if (son) arrete(); } }, { threshold: .35 }).observe(salle);
